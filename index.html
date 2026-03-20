@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>인수인계 일정 생성기(MVP)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>인수인계 일정 생성기(MVP)</h1>
+
+      <section class="card">
+        <h2>1) 과거 2년 엑셀 업로드</h2>
+        <input id="pastFileInput" type="file" accept=".xlsx,.xlsm,.xlsb,.xls" />
+        <div id="selectedFileName" class="hint"></div>
+        <div id="uploadMsg" class="msg" role="status" aria-live="polite"></div>
+        <div class="hint">
+          필수 헤더: <code>업무</code>, <code>담당자</code>, <code>작성일</code>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) 작성일 검색 & 선택</h2>
+        <div class="grid">
+          <label>
+            작성일 From
+            <input id="fromDate" type="date" />
+          </label>
+          <label>
+            작성일 To
+            <input id="toDate" type="date" />
+          </label>
+          <label class="span2">
+            키워드(업무/담당자)
+            <input id="keyword" type="text" placeholder="예: 정기점검, 홍길동" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="searchBtn" type="button" disabled>검색</button>
+          <button id="createDraftBtn" type="button" disabled>초안 생성</button>
+        </div>
+        <div id="searchMsg" class="msg" role="status" aria-live="polite"></div>
+
+        <div class="tableWrap">
+          <table id="resultsTable" class="table">
+            <thead>
+              <tr>
+                <th style="width: 60px">
+                  <input id="selectAllPast" type="checkbox" aria-label="전체 선택" />
+                </th>
+                <th>업무</th>
+                <th>담당자</th>
+                <th style="width: 160px">작성일</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="selectionHint" class="hint"></div>
+      </section>
+
+      <section class="card">
+        <h2>3) 올해 일정 초안 편집</h2>
+        <div class="actions">
+          <button id="clearDraftBtn" type="button" disabled>초안 초기화</button>
+        </div>
+
+        <div class="tableWrap">
+          <table id="draftTable" class="table">
+            <thead>
+              <tr>
+                <th>업무명</th>
+                <th>담당자명</th>
+                <th style="width: 160px">시작일</th>
+                <th style="width: 160px">종료일</th>
+                <th style="width: 120px">상태</th>
+                <th style="width: 70px">삭제</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button id="exportBtn" type="button" disabled>엑셀 내보내기</button>
+        </div>
+        <div id="exportMsg" class="msg" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>4) 올해 일정 엑셀 업로드</h2>
+        <input id="thisYearFileInput" type="file" accept=".xlsx,.xlsm,.xlsb,.xls" />
+        <div id="thisYearSelectedFileName" class="hint"></div>
+        <div id="thisYearUploadMsg" class="msg" role="status" aria-live="polite"></div>
+        <div class="hint">
+          필수 헤더: <code>업무명</code>, <code>시작일</code>, <code>종료일</code>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5) 올해 달력</h2>
+        <div class="actions" style="align-items:center;justify-content:space-between;">
+          <button id="prevMonthBtn" type="button">이전</button>
+          <div id="monthLabel" class="hint" style="margin:0;min-width:220px;text-align:center;">
+            YYYY년 MM월
+          </div>
+          <button id="nextMonthBtn" type="button">다음</button>
+        </div>
+
+        <div id="calendarWrap" class="calendarWrap">
+          <div class="calendarDow">
+            <div>일</div>
+            <div>월</div>
+            <div>화</div>
+            <div>수</div>
+            <div>목</div>
+            <div>금</div>
+            <div>토</div>
+          </div>
+          <div id="calendarGrid" class="calendarGrid" aria-label="올해 달력"></div>
+        </div>
+        <div id="calendarMsg" class="msg" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- SheetJS for XLS/XLSX parsing/export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@latest/dist/xlsx.full.min.js"></script>
+    <script defer src="./app.js"></script>
+
+    <!-- Calendar modal -->
+    <div id="modalOverlay" class="modalOverlay" role="dialog" aria-modal="true" hidden>
+      <div id="modalContent" class="modalContent">
+        <div class="modalHeader">
+          <div id="modalTitle" class="modalTitle"></div>
+          <button id="modalCloseBtn" type="button">닫기</button>
+        </div>
+        <div id="modalBody" class="modalBody"></div>
+      </div>
+    </div>
+  </body>
+</html>
+
